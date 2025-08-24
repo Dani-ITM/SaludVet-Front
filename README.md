@@ -1,70 +1,149 @@
-# Getting Started with Create React App
+# Sistema de Login React con Autenticación Mock
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este proyecto implementa un sistema de login completo en React con las mejores prácticas, incluyendo autenticación simulada para desarrollo y pruebas.
 
-## Available Scripts
+## 🚀 Características
 
-In the project directory, you can run:
+- ✅ **Sistema de autenticación completo** con React Context
+- ✅ **Componentes reutilizables** (Button, Input) con estilos modernos
+- ✅ **Validación de formularios** en tiempo real
+- ✅ **Gestión de estado centralizada** con hooks personalizados
+- ✅ **Autenticación mock** para desarrollo sin backend
+- ✅ **Diseño responsive** y accesible
+- ✅ **Protección de rutas** con AuthWrapper
+- ✅ **Persistencia de sesión** con localStorage
 
-### `npm start`
+## 🏗️ Estructura del Proyecto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+src/
+├── /api                 # Llamadas a la API
+│   └── auth.js         # Funciones de autenticación
+├── /components         # Componentes reutilizables
+│   ├── Button.js       # Botón personalizable
+│   ├── Input.js        # Campo de entrada
+│   └── CredentialsInfo.js # Info de credenciales de prueba
+├── /features           # Lógica de negocio
+│   └── /auth          # Sistema de autenticación
+│       ├── components/ # Componentes de auth
+│       ├── hooks/      # Hooks personalizados
+│       ├── context/    # Contexto de autenticación
+│       └── pages/      # Páginas de auth
+├── /hooks              # Hooks globales
+│   └── useLocalStorage.js
+└── /utils              # Utilidades
+    └── validation.js   # Funciones de validación
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🎯 Cómo Usar
 
-### `npm test`
+### 1. Instalación
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+### 2. Registro de Usuarios
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+El sistema no incluye usuarios predefinidos. Debes registrar usuarios desde cero para poder hacer login.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 3. Registro de Nuevos Usuarios
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Puedes registrar nuevos usuarios usando el formulario de registro. Los usuarios registrados se almacenan en memoria (mock) y puedes hacer login con ellos inmediatamente después del registro.
 
-### `npm run eject`
+**Proceso:**
+1. Ve a la página de registro
+2. Completa el formulario con tus datos
+3. Haz clic en "Crear Cuenta"
+4. El usuario se registrará y verás un mensaje de éxito
+5. Haz clic en "Ir al Login" para ir a la página de login
+6. Usa las credenciales que acabas de crear para hacer login
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Nota:** Los usuarios registrados se mantienen solo durante la sesión actual. Al recargar la página, la lista se reiniciará y deberás registrar usuarios nuevamente.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 5. Gestión de Usuarios (Modo Desarrollo)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+En la página de registro, encontrarás una sección que muestra todos los usuarios registrados con las siguientes funcionalidades:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Ver credenciales:** Muestra email, contraseña, identificación y teléfono de cada usuario
+- **Eliminar usuario individual:** Botón rojo para eliminar un usuario específico
+- **Eliminar todos los usuarios:** Botón para limpiar toda la lista de usuarios
+- **Confirmación:** Se solicita confirmación antes de eliminar usuarios
 
-## Learn More
+**Uso:** Perfecto para mantener la lista limpia durante las pruebas de desarrollo.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 6. Modo Mock vs API Real
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Por defecto, el sistema funciona en modo MOCK** (sin backend).
 
-### Code Splitting
+Para cambiar a API real, crea un archivo `.env` en la raíz:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```env
+REACT_APP_USE_MOCK=false
+REACT_APP_API_URL=http://tu-api.com/api
+```
 
-### Analyzing the Bundle Size
+## 🔧 Configuración
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Variables de Entorno
 
-### Making a Progressive Web App
+- `REACT_APP_USE_MOCK`: Habilita/deshabilita el modo mock (default: true)
+- `REACT_APP_API_URL`: URL de la API real (default: http://localhost:3001/api)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Personalización
 
-### Advanced Configuration
+- **Colores**: Modifica las variables CSS en los archivos `.css`
+- **Validaciones**: Ajusta las reglas en `src/utils/validation.js`
+- **Usuarios mock**: Edita `src/utils/mockData.js`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📱 Componentes Principales
 
-### Deployment
+### LoginForm
+Formulario de login con validación en tiempo real.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### AuthWrapper
+Protege rutas y maneja la autenticación.
 
-### `npm run build` fails to minify
+### useAuth
+Hook personalizado para acceder al contexto de autenticación.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🎨 Estilos
+
+- **CSS Modules** para encapsulación de estilos
+- **Diseño responsive** con breakpoints móviles
+- **Tema claro/oscuro** automático
+- **Animaciones** suaves y transiciones
+
+## 🔒 Seguridad
+
+- **Validación del lado del cliente** para UX
+- **Tokens JWT** simulados
+- **Persistencia segura** en localStorage
+- **Manejo de errores** robusto
+
+## 🚀 Próximos Pasos
+
+1. **Implementar registro de usuarios**
+2. **Añadir recuperación de contraseña**
+3. **Integrar con backend real**
+4. **Añadir tests unitarios**
+5. **Implementar refresh tokens**
+
+## 📝 Notas de Desarrollo
+
+- El sistema mock simula delays de red para una experiencia realista
+- Los tokens JWT son simulados y no son criptográficamente seguros
+- El localStorage se usa para persistencia (en producción considera cookies HttpOnly)
+
+## 🤝 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature
+3. Commit tus cambios
+4. Push a la rama
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT.

@@ -1,0 +1,185 @@
+/* Estilos para el formulario de login */
+
+.login-form {
+  max-width: 360px;
+  width: 100%;
+  padding: 24px;
+  background: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(40, 167, 69, 0.15);
+  border: 2px solid #28a745;
+}
+
+/* Header del formulario */
+.login-form__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-form__title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #28a745;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.login-form__subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Formulario */
+.login-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Botón de envío */
+.login-form__submit-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.login-form__submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+}
+
+/* Footer del formulario */
+.login-form__footer {
+  margin-top: 24px;
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid #e1e5e9;
+}
+
+.login-form__footer-text {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.login-form__link {
+  background: none;
+  border: none;
+  color: #007bff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.login-form__link:hover:not(:disabled) {
+  color: #0056b3;
+}
+
+.login-form__link:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.login-form__link:disabled {
+  color: #999;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Error global */
+.login-form__error {
+  background-color: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #c53030;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-form__error::before {
+  content: "⚠️";
+  font-size: 16px;
+}
+
+/* Animaciones */
+.login-form {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-form {
+    padding: 24px 20px;
+    margin: 16px;
+    border-radius: 12px;
+  }
+  
+  .login-form__title {
+    font-size: 24px;
+  }
+  
+  .login-form__subtitle {
+    font-size: 14px;
+  }
+  
+  .login-form__form {
+    gap: 16px;
+  }
+}
+
+/* Estados de hover y focus */
+.login-form:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Modo oscuro (opcional) */
+@media (prefers-color-scheme: dark) {
+  .login-form {
+    background: #1a1a1a;
+    border-color: #333;
+    color: white;
+  }
+  
+  .login-form__title {
+    color: white;
+  }
+  
+  .login-form__subtitle {
+    color: #ccc;
+  }
+  
+  .login-form__footer-text {
+    color: #ccc;
+  }
+  
+  .login-form__footer {
+    border-top-color: #333;
+  }
+} 
