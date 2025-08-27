@@ -12,6 +12,7 @@ import {
 } from '../../../utils/validation';
 import Input from '../../../components/Input';
 import Button from '../../../components/Button';
+import SimplePopup from '../../../components/SimplePopup';
 import './RegisterForm.css';
 
 /**
@@ -197,8 +198,8 @@ const RegisterForm = ({ onSwitchToLogin, className = '' }) => {
     return Object.keys(errors).length === 0;
   };
 
-  // Estado para manejar el registro exitoso
-  const [registrationSuccess, setRegistrationSuccess] = useState(false);
+  // Estado para manejar el popup de éxito
+  const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [registeredUser, setRegisteredUser] = useState(null);
 
   // Manejar envío del formulario
@@ -235,10 +236,10 @@ const RegisterForm = ({ onSwitchToLogin, className = '' }) => {
       
       const result = await register(userData);
       
-      if (result.success) {
-        // Mostrar mensaje de éxito y redirigir al login
+      if (result && result.success) {
+        // Mostrar popup de éxito
         setRegisteredUser(userData);
-        setRegistrationSuccess(true);
+        setShowSuccessPopup(true);
         
         // Limpiar el formulario
         setFormData({
@@ -257,7 +258,6 @@ const RegisterForm = ({ onSwitchToLogin, className = '' }) => {
         setPasswordStrength({ isValid: false, errors: [] });
       }
     } catch (error) {
-      // El error ya se maneja en el hook useAuth
       console.error('Error en registro:', error);
     }
   };
@@ -268,6 +268,21 @@ const RegisterForm = ({ onSwitchToLogin, className = '' }) => {
       return validationErrors[fieldName];
     }
     return '';
+  };
+
+  // Función para cerrar el popup de éxito
+  const handleCloseSuccessPopup = () => {
+    setShowSuccessPopup(false);
+    setRegisteredUser(null);
+  };
+
+  // Función para ir al login desde el popup
+  const handleGoToLogin = () => {
+    setShowSuccessPopup(false);
+    setRegisteredUser(null);
+    if (onSwitchToLogin) {
+      onSwitchToLogin();
+    }
   };
 
   // Renderizar indicador de fortaleza de contraseña
@@ -461,33 +476,18 @@ const RegisterForm = ({ onSwitchToLogin, className = '' }) => {
         >
           {isLoading ? 'Creando cuenta...' : 'Crear Cuenta'}
         </Button>
+        
+
       </form>
 
-      {/* Mensaje de éxito del registro */}
-      {registrationSuccess && registeredUser && (
-        <div className="register-form__success" role="alert">
-          <div className="register-form__success-icon">✅</div>
-          <div className="register-form__success-content">
-            <h3 className="register-form__success-title">¡Registro Exitoso!</h3>
-            <p className="register-form__success-message">
-              Tu cuenta ha sido creada correctamente. Ahora puedes hacer login con tus credenciales.
-            </p>
-            <div className="register-form__success-credentials">
-              <p><strong>Email:</strong> {registeredUser.email}</p>
-              <p><strong>Contraseña:</strong> {registeredUser.password}</p>
-            </div>
-            <Button
-              type="button"
-              variant="secondary"
-              size="medium"
-              onClick={onSwitchToLogin}
-              className="register-form__success-btn"
-            >
-              Ir al Login
-            </Button>
-          </div>
-        </div>
-      )}
+      {/* Popup de éxito del registro */}
+      <SimplePopup
+        isVisible={showSuccessPopup}
+        onClose={handleCloseSuccessPopup}
+        title="¡Registro Exitoso!"
+        message="Tu cuenta ha sido creada correctamente. Ahora puedes hacer login con tus credenciales."
+        userData={registeredUser}
+      />
 
       <div className="register-form__footer">
         <p className="register-form__footer-text">

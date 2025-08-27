@@ -102,7 +102,6 @@ export const AuthProvider = ({ children }) => {
   // Verificar token al inicializar
   useEffect(() => {
     const initializeAuth = async () => {
-      console.log('🔍 useEffect ejecutándose:', { storedToken: !!storedToken, storedUser: !!storedUser, isAuthenticated: state.isAuthenticated });
       if (storedToken && storedUser && !state.isAuthenticated) {
         try {
           dispatch({ type: AUTH_ACTIONS.SET_LOADING });
@@ -178,7 +177,6 @@ export const AuthProvider = ({ children }) => {
 
   // Función para resetear el estado a IDLE
   const resetToIdle = () => {
-    console.log('🔄 Reseteando estado a IDLE desde contexto');
     // Limpiar localStorage para evitar que el useEffect se ejecute
     removeStoredToken();
     removeStoredUser();
