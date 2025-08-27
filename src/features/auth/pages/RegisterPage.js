@@ -3,7 +3,6 @@ import { useAuth } from '../hooks/useAuth';
 import { useLocalStorage } from '../../../hooks/useLocalStorage';
 import RegisterForm from '../components/RegisterForm';
 import CredentialsInfo from '../../../components/CredentialsInfo';
-import RegisteredUsersInfo from '../../../components/RegisteredUsersInfo';
 import './RegisterPage.css';
 
 /**
@@ -60,9 +59,6 @@ const RegisterPage = ({ onSwitchToLogin, className = '' }) => {
               </a>
             </p>
           </div>
-          
-          {/* Información de usuarios registrados (solo en desarrollo) */}
-          <RegisteredUsersInfo />
         </div>
       </div>
     </div>

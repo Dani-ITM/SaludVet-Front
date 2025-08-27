@@ -1,6 +1,5 @@
 import { useAuthContext } from '../context/AuthContext';
 import { loginUser, registerUser, logoutUser as apiLogoutUser } from '../../../api/auth';
-import { removeUserById } from '../../../utils/mockData';
 
 /**
  * Hook personalizado para manejar la autenticación
@@ -41,15 +40,9 @@ export const useAuth = () => {
    */
   const register = async (userData) => {
     try {
-      context.clearError();
-      
       const response = await registerUser(userData);
       
       if (response.user) {
-        // No autenticar automáticamente después del registro
-        // Resetear el estado a IDLE para evitar el spinner
-        console.log('🔄 Registro exitoso, reseteando estado a IDLE');
-        context.resetToIdle();
         return { success: true, user: response.user, message: response.message };
       } else {
         throw new Error('Respuesta inválida del servidor');
@@ -95,24 +88,7 @@ export const useAuth = () => {
     context.clearError();
   };
 
-  /**
-   * Función para eliminar un usuario (solo en modo desarrollo)
-   * @param {number} userId - ID del usuario a eliminar
-   * @returns {boolean} - true si se eliminó correctamente
-   */
-  const deleteUser = (userId) => {
-    try {
-      const success = removeUserById(userId);
-      if (success) {
-        // Forzar re-render del componente
-        context.forceUpdate();
-      }
-      return success;
-    } catch (error) {
-      console.error('Error eliminando usuario:', error);
-      return false;
-    }
-  };
+
 
   return {
     // Estado
@@ -129,7 +105,6 @@ export const useAuth = () => {
     register,
     logout,
     updateUser,
-    clearError,
-    deleteUser
+    clearError
   };
 }; 
